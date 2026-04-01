@@ -1,0 +1,40 @@
+<p>employeec works!</p>
+<button (click)="logout()" class="logout-btn">Logout</button>
+<input [(ngModel)]="newEmployee.name" placeholder="Name">
+<input [(ngModel)]="newEmployee.department" placeholder="Department">
+<input [(ngModel)]="newEmployee.salary" placeholder="Salary" type="number"> 
+
+<button (click)="saveEmployee()">
+  {{ isEditMode ? 'Update' : 'Add' }}
+</button><hr>
+
+<table >
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.name }}</td>
+    <td>{{ emp.department }}</td>
+    <td>{{ emp.salary }}</td>
+    <td>
+      <button (click)="deleteEmployee(emp.id)">Delete</button>
+      <button (click)="editEmployee(emp)">Edit</button>
+    </td>
+  </tr>
+</table>
+
+<div class="chat-box">
+  <div *ngFor="let msg of messages">
+    <p [class.user]="msg.sender === 'user'" 
+       [class.bot]="msg.sender === 'bot'">
+       {{ msg.text }}
+    </p>
+  </div>
+</div>
+
+<input [(ngModel)]="userInput" placeholder="Ask something..." />
+<button (click)="sendMessage()">Send</button>
