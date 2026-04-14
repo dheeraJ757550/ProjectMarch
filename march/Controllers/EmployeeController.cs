@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace march.Controllers
 {
-    [Authorize]
+  
     [Route("api/[controller]")]
     [ApiController]
     public class EmployeeController : ControllerBase
@@ -31,7 +31,7 @@ namespace march.Controllers
             if(employee == null) return NotFound();
             return Ok(employee);
         }
-        [Authorize]
+       
         [HttpPost]
         public IActionResult Create (Employee emp)
         {

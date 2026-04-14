@@ -27,8 +27,8 @@ namespace march.Controllers
             string userMessage = request.Message;
 
             // Updated to a valid 2026 model
-            var model = "gemini-2.5-flash";
-            var apiKey = "AIzaSyB8rSICX2WIM7cUaPe4RaiIbtPViNQqmCY";
+            var model = "gemini-3-flash-preview";
+            var apiKey = "AIzaSyDwO7A0JQKi-HxjkN061WVOMwOeuY7cCPU";
 
             // Ensure you are using v1beta or v1 as per current documentation
             var url = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={apiKey}";
@@ -36,9 +36,18 @@ namespace march.Controllers
             var body = new
             {
                 contents = new[]
+     {
+        new
+        {
+            parts = new[]
+            {
+                new
                 {
-            new { parts = new[] { new { text = userMessage } } }
+                    text = $"Format the response in short bullet points or lines. Avoid long paragraphs.\n\nUser Query: {userMessage}"
+                }
+            }
         }
+    }
             };
 
             using var client = _httpClientFactory.CreateClient();
